@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samarth Srivastava — Data Analytics · Business Analysis · Data Science</title>
+<meta name="description" content="Samarth Srivastava — Computer Science undergraduate at Manipal University Jaipur, focused on data analytics, business analysis and data science. SQL, Python, data pipelines and financial analytics.">
+<meta property="og:title" content="Samarth Srivastava — Portfolio">
+<meta property="og:description" content="Data-focused CS undergrad at MUJ: SQL, Python, data pipelines and financial analytics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://samarth-srivastava.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23f7f4ee'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%237b2d26'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f4ee; --paper2:#efeae1; --ink:#1d1c1a; --body:#45423d; --muted:#8a847a;
+    --rule:#ddd6ca; --accent:#7b2d26;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:var(--paper)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .mono{font-family:var(--serif);font-size:24px;color:var(--ink);font-weight:600;letter-spacing:.01em}
+  .mono i{color:var(--accent);font-weight:500}
+  .links{display:flex;gap:34px;font-size:13px;letter-spacing:.06em;color:var(--body)}
+  .links a{position:relative;padding:4px 0}
+  .links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+  .links a:hover{color:var(--ink)} .links a:hover::after{width:100%}
+  .menu-btn{display:none;background:none;border:1px solid var(--rule);color:var(--ink);font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+
+  /* hero */
+  .hero{padding:120px 0 100px;display:grid;grid-template-columns:1.6fr 1fr;gap:60px;align-items:end}
+  h1{font-family:var(--serif);font-weight:500;color:var(--ink);font-size:clamp(56px,9vw,112px);line-height:.95;letter-spacing:-.015em;margin:22px 0 32px}
+  h1 em{color:var(--accent);font-style:italic}
+  .lead{font-size:19px;line-height:1.65;max-width:560px;color:var(--body)}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+  .btn{display:inline-block;font-size:13px;letter-spacing:.08em;padding:14px 26px;border:1px solid var(--ink);color:var(--ink);transition:.25s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+  .facts{border-top:1px solid var(--ink)}
+  .facts div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+  .facts dt{color:var(--muted)} .facts dd{color:var(--ink);text-align:right;font-weight:500}
+
+  /* sections */
+  section{padding:110px 0;border-top:1px solid var(--rule)}
+  .sec{display:grid;grid-template-columns:220px 1fr;gap:48px}
+  .sec-title .num{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:20px}
+  h2{font-family:var(--serif);font-weight:500;color:var(--ink);font-size:44px;line-height:1.05;margin-top:6px}
+  h3{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:30px;line-height:1.15}
+
+  .about p{font-size:18px;margin-bottom:20px;max-width:640px}
+  .about p:first-child::first-letter{font-family:var(--serif);float:left;font-size:76px;line-height:.85;padding:6px 10px 0 0;color:var(--accent)}
+  .about strong{color:var(--ink);font-weight:600}
+
+  /* projects */
+  .proj{padding:0 0 56px;margin-bottom:56px;border-bottom:1px solid var(--rule)}
+  .proj:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+  .status{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px;color:var(--muted);margin:12px 0 22px}
+  .meta b{color:var(--ink);font-weight:500}
+  .proj ul{list-style:none;max-width:660px}
+  .proj li{padding-left:26px;position:relative;margin-bottom:10px}
+  .proj li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:1px;background:var(--accent)}
+  .tags{margin-top:20px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .tags span+span::before{content:"·";margin:0 10px;color:var(--rule)}
+  .plinks{display:flex;gap:26px;margin-top:24px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+  .plinks a{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px;transition:.2s}
+  .plinks a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+  .skill{padding:22px 0;border-bottom:1px solid var(--rule)}
+  .skill:nth-child(-n+2){border-top:1px solid var(--ink)}
+  .skill .label{display:block;margin-bottom:8px}
+  .skill p{color:var(--ink);font-size:16px}
+
+  /* experience */
+  .xp{padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid var(--rule)}
+  .xp:last-child{border:0;margin:0;padding:0}
+  .xp .when{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:500}
+  .xp h3{margin:8px 0 2px;font-size:28px}
+  .xp .org{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .xp ul{list-style:none;max-width:660px}
+  .xp li{padding-left:26px;position:relative;margin-bottom:8px}
+  .xp li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:1px;background:var(--accent)}
+
+  /* certs */
+  .cert-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .cert-link{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px}
+  .cert-link:hover{color:var(--accent);border-color:var(--accent)}
+  .certs{list-style:none;border-top:1px solid var(--ink)}
+  .certs li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .certs .n{color:var(--ink);font-weight:500}
+  .certs .i{color:var(--muted);font-size:14px;grid-column:1}
+  .certs .d{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--accent)}
+  .sub{margin:52px 0 8px}
+
+  /* contact */
+  .contact{text-align:center;padding:130px 0;background:var(--paper2)}
+  .contact h2{font-size:clamp(48px,7vw,80px);margin:18px 0 22px}
+  .contact h2 em{color:var(--accent)}
+  .contact p{max-width:520px;margin:0 auto 40px;font-size:18px}
+  .email{font-family:var(--serif);font-size:clamp(24px,3.5vw,34px);color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:4px;transition:.2s}
+  .email:hover{color:var(--accent)}
+  .socials{display:flex;justify-content:center;gap:30px;margin-top:40px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+  .socials a:hover{color:var(--accent)}
+  footer{padding:30px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--rule)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:18px;background:var(--paper);border-bottom:1px solid var(--rule);padding:22px 32px}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+    .hero{grid-template-columns:1fr;padding:80px 0 70px;gap:50px}
+    .sec{grid-template-columns:1fr;gap:28px}
+    .skills{grid-template-columns:1fr}
+    .skill:nth-child(2){border-top:0}
+    section{padding:80px 0}
+    h2{font-size:38px}
+  }
+  @media (max-width:520px){.wrap{padding:0 22px}.certs li{grid-template-columns:1fr}.certs .d{grid-row:auto;grid-column:1;font-size:16px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
+
+  /* ---------- richness layer ---------- */
+  :root{--gold:#b08d57;--ink2:#161513}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  nav,main,footer{position:relative;z-index:1}
+  nav{z-index:10}
+  .hero{position:relative}
+  .hero::after{content:"";position:absolute;right:-8%;top:40px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(176,141,87,.16),transparent 65%);z-index:-1}
+
+  .panel{background:#fffdf8;border:1px solid var(--rule);box-shadow:0 30px 60px -30px rgba(60,40,20,.25);padding:26px 26px 8px;position:relative}
+  .panel::before{content:"";position:absolute;inset:8px;border:1px solid rgba(176,141,87,.35);pointer-events:none}
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .chart-head .t{font-family:var(--serif);font-size:20px;color:var(--ink);font-style:italic}
+  .chart-head .v{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.08em}
+  .chart{width:100%;height:120px;display:block;margin-bottom:18px}
+  .chart .line{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.6s ease .3s forwards}
+  .chart .area{fill:url(#fade);opacity:0;animation:fade 1.2s ease 2.2s forwards}
+  .chart .grid{stroke:var(--rule);stroke-width:1}
+  .chart .pt{fill:var(--accent);opacity:0;animation:fade .4s ease 2.8s forwards}
+  .chart .halo{fill:var(--accent);opacity:0;animation:halo 2.4s ease 3s infinite}
+  @keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{to{opacity:1}}
+  @keyframes halo{0%{opacity:.35;r:3}100%{opacity:0;r:14}}
+  .panel .facts{border-top:1px solid var(--ink)}
+
+  .band{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;white-space:nowrap;background:var(--paper2)}
+  .band-track{display:inline-block;padding:18px 0;animation:marq 60s linear infinite}
+  .band span{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--ink);margin:0 22px}
+  .band b{color:var(--gold);font-weight:400;font-size:16px;vertical-align:middle}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  #projects{background:var(--ink2);color:#cfc8bb;border-top:0}
+  #projects h2,#projects h3{color:#f4efe6}
+  #projects .sec-title .num{color:var(--gold)}
+  #projects .proj{position:relative;border-color:#2e2b27;padding-left:0}
+  #projects .big{font-family:var(--serif);font-size:88px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold);opacity:.7;display:block;margin-bottom:6px}
+  #projects .status{color:var(--gold)}
+  #projects .meta{color:#8f887c} #projects .meta b{color:#f4efe6}
+  #projects .proj li::before{background:var(--gold)}
+  #projects .tags{color:#8f887c} #projects .tags span+span::before{color:#4a453e}
+  #projects .plinks a{color:#f4efe6;border-color:#f4efe6}
+  #projects .plinks a:hover{color:var(--gold);border-color:var(--gold)}
+  #projects .proj{transition:transform .4s}
+  #projects .proj:hover{transform:translateX(6px)}
+
+  h2::after{content:"";display:block;width:36px;height:2px;background:var(--gold);margin-top:18px}
+  .contact h2::after{margin:22px auto 0}
+  .skill{transition:padding .3s}
+  .skill:hover{padding-left:10px}
+  .skill:hover .label{color:var(--accent)}
+  .certs li{transition:background .3s,padding .3s}
+  .certs li:hover{background:#fffdf8;padding-left:12px;padding-right:12px}
+  .xp h3,.proj h3{transition:color .3s}
+  .xp:hover h3{color:var(--accent)}
+  .contact{background:var(--ink2);color:#cfc8bb}
+  .contact h2{color:#f4efe6} .contact h2 em{color:var(--gold)}
+  .contact .email{color:#f4efe6;border-color:var(--gold)} .contact .email:hover{color:var(--gold)}
+  .contact .label{color:var(--gold)}
+  .contact .socials a{color:#cfc8bb} .contact .socials a:hover{color:var(--gold)}
+  footer{background:var(--ink2);border-color:#2e2b27;color:#8f887c}
+  @media (max-width:860px){.hero::after{display:none}.band span{font-size:22px}#projects .big{font-size:64px}}
+  @media (prefers-reduced-motion:reduce){.chart .line{stroke-dashoffset:0}.chart .area,.chart .pt{opacity:1}.band-track{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="mono">Samarth <i>S.</i></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#certs">Credentials</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="label">Data Analytics · Business Analysis · Data Science</span>
+      <h1>Samarth<br><em>Srivastava</em></h1>
+      <p class="lead">I turn raw data into decisions. I build the pipelines that collect it, the SQL that shapes it, and the analysis that explains it — with hands-on work in Indian-market financial analytics and a production database system.</p>
+      <div class="cta">
+        <a class="btn solid" href="#projects">View my work</a>
+        <a class="btn" href="mailto:samarth18.srivastava@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <div class="chart-head"><span class="t">Signal from noise</span><span class="v">▲ DATA → DECISIONS</span></div>
+      <svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b2d26" stop-opacity=".18"/><stop offset="1" stop-color="#7b2d26" stop-opacity="0"/></linearGradient></defs>
+        <line class="grid" x1="0" y1="30" x2="400" y2="30"/><line class="grid" x1="0" y1="65" x2="400" y2="65"/><line class="grid" x1="0" y1="100" x2="400" y2="100"/>
+        <path class="area" d="M0,96 L25,90 L50,94 L75,80 L100,84 L125,70 L150,76 L175,62 L200,68 L225,54 L250,60 L275,44 L300,50 L325,36 L350,40 L375,26 L398,18 L398,120 L0,120Z"/>
+        <path class="line" d="M0,96 L25,90 L50,94 L75,80 L100,84 L125,70 L150,76 L175,62 L200,68 L225,54 L250,60 L275,44 L300,50 L325,36 L350,40 L375,26 L398,18"/>
+        <circle class="halo" cx="398" cy="18" r="3"/><circle class="pt" cx="398" cy="18" r="3"/>
+      </svg>
+      <dl class="facts">
+      <div><dt>Seeking</dt><dd>Data / Business Analyst · Data Science</dd></div>
+      <div><dt>Toolkit</dt><dd>SQL, Python, Tableau, Excel</dd></div>
+      <div><dt>Domain</dt><dd>Financial analytics · Indian equities</dd></div>
+      <div><dt>Degree</dt><dd>B.Tech CSE, 2029</dd></div>
+      <div><dt>Based in</dt><dd>Jaipur, India</dd></div>
+      <div><dt>Open to</dt><dd>Internships</dd></div>
+    </dl>
+    </div>
+  </div>
+
+  <div class="band" aria-hidden="true"><div class="band-track"><span>SQL</span><b>✦</b><span>Python</span><b>✦</b><span>Tableau</span><b>✦</b><span>Excel</span><b>✦</b><span>Data pipelines</span><b>✦</b><span>Financial analytics</span><b>✦</b><span>MySQL</span><b>✦</b><span>PL/SQL</span><b>✦</b><span>Data modelling</span><b>✦</b><span>Indian equities</span><b>✦</b><span>SQL</span><b>✦</b><span>Python</span><b>✦</b><span>Tableau</span><b>✦</b><span>Excel</span><b>✦</b><span>Data pipelines</span><b>✦</b><span>Financial analytics</span><b>✦</b><span>MySQL</span><b>✦</b><span>PL/SQL</span><b>✦</b><span>Data modelling</span><b>✦</b><span>Indian equities</span><b>✦</b></div></div>
+
+  <section id="about">
+    <div class="wrap sec">
+      <div class="sec-title"><span class="num">i.</span><h2>About</h2></div>
+      <div class="about reveal">
+        <p>As a Computer Science undergraduate at Manipal University Jaipur, I work where data meets decisions: getting data in, structuring it well, and analysing it to answer real business questions.</p>
+        <p>My core toolkit is <strong>SQL, Python, Tableau and Excel</strong>, on top of MySQL and PL/SQL. On QuantIQ I build data pipelines and financial analytics for Indian stock-market research. On Apexdata, a configurable DBMS, I designed the database and led the team that took the system live in production.</p>
+        <p>I've practised analysis in industry settings through <strong>Deloitte's Data Analytics</strong> and <strong>J.P. Morgan's Investment Banking</strong> job simulations. Running my own small business taught me to read customers, costs and sales. Next, I'm deepening my foundations in AI and data science.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap sec">
+      <div class="sec-title"><span class="num">ii.</span><h2>Data projects</h2></div>
+      <div>
+        <article class="proj reveal">
+          <span class="big">01</span>
+          <div class="proj-top"><h3>QuantIQ — Financial Analytics Platform</h3><span class="status">v0.1 · In development</span></div>
+          <div class="meta"><span>Role <b>Data Pipelines &amp; Financial Analytics</b></span><span>Type <b>Team project</b></span></div>
+          <ul>
+            <li>Build the data pipelines that bring Indian stock-market data into the platform for research and analysis.</li>
+            <li>Work on the financial analytics layer, turning market data into analysis that supports research.</li>
+            <li>Helped define the data and analysis workflows for the team's v0.1 foundation.</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>Data pipelines</span><span>Financial analytics</span><span>Indian equities</span></div>
+          <div class="plinks"><a href="https://github.com/Quant-IQ/quantiq" target="_blank" rel="noopener">Source ↗</a></div>
+        </article>
+
+        <article class="proj reveal">
+          <span class="big">02</span>
+          <div class="proj-top"><h3>Apexdata — Configurable DBMS</h3><span class="status">Live</span></div>
+          <div class="meta"><span>Role <b>Project Architect &amp; Team Lead</b></span><span>Hosted on <b>Render</b></span></div>
+          <ul>
+            <li>Designed the relational database behind a database management system that each organization can configure to fit its own workflows.</li>
+            <li>Translated how different organizations work into configurable modules, then led the build with a co-lead.</li>
+            <li>Delivered role-based access to data, an admin dashboard and customizable modules — live in production.</li>
+          </ul>
+          <div class="tags"><span>MySQL</span><span>Relational data modelling</span><span>Python</span><span>Flask</span></div>
+          <div class="plinks"><a href="https://www.apexdata.in/" target="_blank" rel="noopener">Live application ↗</a><a href="https://github.com/Apexdata-org/Apexdata.in" target="_blank" rel="noopener">Source ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap sec">
+      <div class="sec-title"><span class="num">iii.</span><h2>Skills</h2></div>
+      <div class="skills reveal">
+        <div class="skill"><span class="label">Data &amp; analytics</span><p>SQL, PL/SQL, data pipelines, data analytics, financial analytics</p></div>
+        <div class="skill"><span class="label">Visualisation &amp; tools</span><p>Tableau, Excel</p></div>
+        <div class="skill"><span class="label">Programming</span><p>Python, C, C++</p></div>
+        <div class="skill"><span class="label">Databases</span><p>MySQL, Oracle, relational database design &amp; data modelling</p></div>
+        <div class="skill"><span class="label">AI &amp; cloud</span><p>AI fundamentals (Google, IBM), AWS cloud fundamentals</p></div>
+        <div class="skill"><span class="label">Business &amp; professional</span><p>Financial analysis, sales &amp; operations from running a venture, team leadership, communication</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap sec">
+      <div class="sec-title"><span class="num">iv.</span><h2>Experience</h2></div>
+      <div>
+        <div class="xp reveal">
+          <span class="when">Jun — Jul 2026 · Virtual</span>
+          <h3>Industry Job Simulations</h3>
+          <div class="org">Deloitte Australia — Data Analytics · J.P. Morgan — Investment Banking</div>
+          <ul>
+            <li>Deloitte: built a data dashboard in Tableau and used Excel to classify and analyse data for a client scenario.</li>
+            <li>J.P. Morgan: completed an investment banking job simulation focused on financial analysis.</li>
+          </ul>
+        </div>
+        <div class="xp reveal">
+          <span class="when">Dec 2024 — Apr 2025 · Jamnagar</span>
+          <h3>Co-founder, Custom T-shirt Venture</h3>
+          <div class="org">Self-employed</div>
+          <ul>
+            <li>Co-founded and ran a dropshipping venture selling customized T-shirts.</li>
+            <li>Handled product sourcing, design coordination to customer specs, and sales.</li>
+            <li>Learned the business side analysts support: customer demand, costs, sales and operations.</li>
+          </ul>
+        </div>
+        <div class="xp reveal">
+          <span class="when">Ongoing</span>
+          <h3>Leadership &amp; Activities</h3>
+          <div class="org">Hackathons · Student leadership · Bureau of Indian Standards</div>
+          <ul>
+            <li>Led teams in hackathons and academic projects under tight deadlines.</li>
+            <li>Held student leadership roles in team coordination and organizing.</li>
+            <li>Took on leadership in competitions and initiatives run by the Bureau of Indian Standards (BIS).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="wrap sec">
+      <div class="sec-title"><span class="num">v.</span><h2>Credentials</h2></div>
+      <div class="reveal">
+        <div class="cert-head"><span class="label">Certifications</span><a class="cert-link" href="https://www.linkedin.com/in/samarth-srivastava-001627377/details/certifications/" target="_blank" rel="noopener">Verify on LinkedIn ↗</a></div>
+        <ul class="certs">
+          <li><span class="n">Database Foundations</span><span class="i">Oracle Academy</span><span class="d">Nov 2026</span></li>
+          <li><span class="n">Database Design</span><span class="i">Oracle Academy</span><span class="d">Nov 2026</span></li>
+          <li><span class="n">Database Programming with SQL</span><span class="i">Oracle Academy</span><span class="d">Oct 2026</span></li>
+          <li><span class="n">Database Programming with PL/SQL</span><span class="i">Oracle Academy</span><span class="d">Oct 2026</span></li>
+          <li><span class="n">Google AI Essentials</span><span class="i">Google · Coursera</span><span class="d">Aug 2026</span></li>
+          <li><span class="n">AWS Cloud Practitioner Essentials</span><span class="i">Amazon Web Services</span><span class="d">Aug 2026</span></li>
+          <li><span class="n">Artificial Intelligence Fundamentals</span><span class="i">IBM SkillsBuild</span><span class="d">May 2026</span></li>
+          <li><span class="n">Prompt Engineering</span><span class="i">ACM — Association for Computing Machinery</span><span class="d">Sep 2025</span></li>
+        </ul>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <span class="label">Contact</span>
+      <h2>Let's work <em>together.</em></h2>
+      <p>Open to data analyst, business analyst and data science internships — especially in finance and fintech.</p>
+      <a class="email" href="mailto:samarth18.srivastava@gmail.com">samarth18.srivastava@gmail.com</a>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/samarth-srivastava-001627377" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sam18-VK" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Samarth Srivastava · Jaipur, India</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+  const links=document.getElementById("links");
+  document.getElementById("menuBtn").onclick=()=>links.classList.toggle("open");
+  links.querySelectorAll("a").forEach(a=>a.onclick=()=>links.classList.remove("open"));
+  document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
